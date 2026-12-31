@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAVORA — modern dining, unforgettable flavour.">
+  <title>SAVORA — Modern Dining</title>
+<style>
+    :root {
+      --ink: #17251e;
+      --green: #193b2b;
+      --lime: #d5f36a;
+      --cream: #f5f2e9;
+      --muted: #777d73;
+      --white: #fffefa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, 88%); margin: auto; }
+    header { position: absolute; z-index: 10; inset: 0 0 auto; color: white; }
+    .nav { height: 92px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff30; }
+    .logo { font: 700 28px "Playfair Display", serif; letter-spacing: 2px; }
+    .logo span { color: var(--lime); }
+    .links { display: flex; align-items: center; gap: 34px; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
+    .links a { opacity: .85; transition: color .25s, opacity .25s; }
+    .links a:hover { color: var(--lime); opacity: 1; }
+    .nav-cta { border: 1px solid #ffffffa0; padding: 13px 20px; border-radius: 3px; transition: .3s; }
+    .nav-cta:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .hero { min-height: 760px; height: 100vh; max-height: 900px; position: relative; display: flex; align-items: center; color: white; background: #14251c; isolation: isolate; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at 76% 48%, #6f8a4a 0%, #304b35 19%, transparent 42%), linear-gradient(115deg, #101d17 0%, #203b2b 58%, #536b3b 100%); transform: scale(1.06); animation: heroZoom 15s ease-out forwards; }
+    .hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 180px; background: linear-gradient(transparent, #101d1760); }
+    .hero-content { padding-top: 75px; max-width: 760px; animation: rise .9s .15s both; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; }
+    .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--lime); }
+    h1 { font: 600 clamp(58px, 8vw, 106px)/.98 "Playfair Display", serif; letter-spacing: -3px; max-width: 800px; }
+    h1 em { color: var(--lime); font-weight: 500; }
+    .hero-copy { color: #ffffffc7; max-width: 460px; line-height: 1.8; margin: 28px 0 35px; font-size: 15px; }
+    .actions { display: flex; align-items: center; gap: 25px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; background: var(--lime); color: var(--ink); padding: 17px 23px; border-radius: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; transition: transform .25s, box-shadow .25s; }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 30px #0003; }
+    .text-link { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid #ffffff80; padding: 0 0 8px; }
+    .hero-note { position: absolute; right: 6%; bottom: 58px; writing-mode: vertical-rl; font-size: 10px; letter-spacing: 3px; color: #ffffffa8; text-transform: uppercase; }
+    .scroll { position: absolute; left: 6%; bottom: 55px; display: flex; align-items: center; gap: 14px; font-size: 9px; letter-spacing: 2px; color: #ffffffa8; text-transform: uppercase; }
+    .scroll::before { content: ""; height: 45px; width: 1px; background: var(--lime); }
+    .intro { padding: 125px 0 130px; display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+    .photo-stack { position: relative; min-height: 520px; }
+    .photo-main { position: absolute; inset: 0 65px 40px 0; overflow: hidden; border-radius: 3px; }
+    
+    .photo-small { position: absolute; width: 48%; height: 235px; right: 0; bottom: 0; border: 9px solid var(--cream); object-fit: cover; box-shadow: 0 15px 35px #17251e20; }
+    .round-stamp { position: absolute; top: 28px; right: 20px; width: 112px; height: 112px; background: var(--lime); color: var(--green); border-radius: 50%; display: grid; place-items: center; text-align: center; font: 600 13px/1.2 "Playfair Display",serif; transform: rotate(12deg); animation: float 4s ease-in-out infinite; }
+    .section-tag { color: #71806d; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+    h2 { font: 600 clamp(38px, 5vw, 59px)/1.08 "Playfair Display",serif; letter-spacing: -1.5px; }
+    h2 span { color: #78934b; font-style: italic; }
+    .intro-copy { color: var(--muted); line-height: 1.9; margin: 25px 0 30px; font-size: 14px; max-width: 470px; }
+
+    .photo-main img, .photo-small img, .experience-image img, .chef-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-caption { position: absolute; left: 22px; bottom: 20px; z-index: 1; color: var(--lime); letter-spacing: 4px; font-size: 9px; text-transform: uppercase; text-shadow: 0 2px 10px #0008; }
+    .chef-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #e4e8d8; }
+    .dish-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s ease; }
+    .dish:hover .dish-image img { transform: scale(1.06); }
+    .experience-caption { position: absolute; inset: auto 0 0; padding: 34px 20px 26px; background: linear-gradient(transparent, #101d17c0); color: var(--lime); font: 600 18px/1.5 "Playfair Display", serif; letter-spacing: 5px; text-align: center; }
+
+    .signature { display: flex; align-items: center; gap: 15px; margin-top: 38px; }
+    .signature img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .signature strong { display: block; font: 600 17px "Playfair Display",serif; }
+    .signature small { color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .menu-section { background: var(--green); color: white; padding: 115px 0 125px; position: relative; overflow: hidden; }
+    .menu-section::before { content: "SAVORA"; position: absolute; right: -35px; top: 10px; font: 800 180px "Playfair Display",serif; color: #ffffff08; letter-spacing: 12px; }
+    .menu-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 55px; position: relative; }
+    .menu-head .section-tag { color: var(--lime); }
+    .menu-head h2 { max-width: 540px; }
+    .menu-head p { color: #ffffff9c; line-height: 1.8; max-width: 290px; font-size: 13px; }
+    .dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .dish { background: #ffffff0c; border: 1px solid #ffffff18; padding: 12px 12px 24px; transition: transform .35s, background .35s; }
+    .dish:hover { transform: translateY(-10px); background: #ffffff15; }
+    .dish-image { height: 255px; overflow: hidden; position: relative; }
+    
+    .dish-no { position: absolute; top: 13px; left: 13px; background: var(--lime); color: var(--ink); padding: 7px 10px; font-size: 10px; font-weight: 700; }
+    .dish-info { padding: 22px 10px 0; }
+    .dish-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 600 22px "Playfair Display",serif; }
+    .price { color: var(--lime); font: 600 17px "DM Sans",sans-serif; white-space: nowrap; }
+    .dish-info p { color: #ffffff9c; font-size: 12px; line-height: 1.7; margin-top: 12px; }
+    .experience { padding: 120px 0; display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: center; }
+    .experience-image { height: 530px; position: relative; }
+    
+    .experience-image::after { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid #8c9b70; z-index: -1; }
+    .stats { display: flex; gap: 45px; margin-top: 38px; border-top: 1px solid #d8d8ca; padding-top: 25px; }
+    .stat strong { display: block; font: 600 34px "Playfair Display",serif; color: var(--green); }
+    .stat span { font-size: 9px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+    .owner-section { padding: 10px 0 110px; }
+    .owner-box { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 34px; align-items: stretch; background: #fffaf0; border: 1px solid #d8dccb; box-shadow: 0 18px 40px #17251e10; padding: 22px; border-radius: 4px; }
+    .owner-photo { min-height: 360px; border-radius: 3px; overflow: hidden; background: #dfe6d4; }
+    .owner-photo img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; display: block; filter: saturate(.75) contrast(1.02); }
+    .owner-card { padding: 10px 6px; display: flex; flex-direction: column; justify-content: center; }
+    .owner-badge { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #e8f0c8; color: #35522d; border: 1px solid #c9d89a; padding: 8px 12px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 18px; }
+    .owner-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6a9a42; box-shadow: 0 0 0 4px #6a9a4222; }
+    .owner-card h2 { margin-bottom: 10px; }
+    .owner-name { font: 600 30px "Playfair Display", serif; color: var(--green); margin: 10px 0 4px; }
+    .owner-role { color: #71806d; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px; }
+    .owner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; border-top: 1px solid #d8dcca; padding-top: 20px; }
+    .owner-field span { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #7a8475; margin-bottom: 6px; }
+    .owner-field strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.6; font-weight: 500; word-break: break-word; }
+    .owner-note { margin-top: 22px; font-size: 12px; color: var(--muted); line-height: 1.8; max-width: 620px; }
+    .reservation { background: #e9eddf; padding: 85px 0; text-align: center; }
+    .reservation .section-tag { margin-bottom: 15px; }
+    .reservation h2 { max-width: 650px; margin: auto; }
+    .reservation p { color: var(--muted); margin: 20px auto 30px; max-width: 470px; line-height: 1.8; font-size: 13px; }
+    footer { background: #14271d; color: white; padding: 55px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .footer-inner p { color: #ffffff80; font-size: 11px; }
+    .socials { display: flex; gap: 20px; color: #ffffffb0; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .reveal { animation: rise .8s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(12deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .dish:nth-child(2) { animation: rise .8s .12s both; }
+      .dish:nth-child(3) { animation: rise .8s .24s both; }
+      .photo-main, .experience-image { animation: rise .9s both; }
+    }
+    @media (max-width: 800px) {
+      .nav { height: 75px; }
+      .links { gap: 15px; font-size: 9px; }
+      .links a:nth-child(2), .links a:nth-child(3) { display: none; }
+      .nav-cta { padding: 10px 12px; }
+      .hero { min-height: 690px; }
+      .intro, .experience { grid-template-columns: 1fr; gap: 55px; padding: 85px 0; }
+      .photo-stack { min-height: 440px; }
+      .menu-head { display: block; }
+      .menu-head p { margin-top: 20px; }
+      .dishes { grid-template-columns: 1fr 1fr; }
+      .experience-image { height: 430px; order: 2; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: 90%; }
+      .logo { font-size: 23px; }
+      .links { gap: 12px; }
+      .links a:first-child { display: none; }
+      .hero { min-height: 700px; height: 92vh; }
+      .hero::before { background-position: 58% center; }
+      h1 { font-size: clamp(54px, 16vw, 78px); letter-spacing: -2px; }
+      .hero-copy { font-size: 13px; max-width: 330px; }
+      .actions { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .scroll { bottom: 25px; }
+      .hero-note { bottom: 25px; right: 5%; }
+      .photo-stack { min-height: 350px; }
+      .photo-main { inset: 0 35px 28px 0; }
+      .photo-small { height: 155px; border-width: 6px; }
+      .round-stamp { width: 82px; height: 82px; font-size: 10px; right: 0; }
+      .dishes { grid-template-columns: 1fr; }
+      .dish-image { height: 245px; }
+      .menu-section { padding: 85px 0; }
+      .stats { gap: 25px; }
+      .stat strong { font-size: 28px; }
+      .experience-image { height: 350px; }
+      .owner-section { padding: 0 0 75px; }
+      .owner-box { grid-template-columns: 1fr; gap: 18px; padding: 14px; }
+      .owner-photo, .owner-photo img { min-height: 280px; }
+      .owner-grid { grid-template-columns: 1fr; }
+      .owner-name { font-size: 26px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap">
+      <a class="logo" href="#">SAVO<span>R</span>A.</a>
+      <div class="links">
+        <a href="#story">Our story</a>
+        <a href="#menu">The menu</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#reserve">Book a table ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="eyebrow">A little taste of extraordinary</div>
+          <h1>Good food.<br><em>Great</em> moments.</h1>
+          <p class="hero-copy">A thoughtful take on modern dining. Fresh ingredients, bold flavours, and the kind of atmosphere that makes you stay a little longer.</p>
+          <div class="actions">
+            <a class="btn" href="#menu">Explore our menu <span>↗</span></a>
+            <a class="text-link" href="#story">Discover SAVORA</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll">Scroll to explore</div>
+      <div class="hero-note">Freshly made · Always memorable</div>
+    </section>
+
+    <section class="intro wrap" id="story">
+      <div class="photo-stack">
+        <div class="photo-main"><img src="images/story-food.jpg" alt="Freshly prepared dishes on a restaurant table" loading="lazy"><span class="photo-caption">CRAFTED WITH CARE</span></div>
+        <div class="photo-small"><img src="images/story-dining.jpg" alt="Warm restaurant dining atmosphere" loading="lazy"></div>
+        <div class="round-stamp">Made with<br>care &<br>passion ✳</div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag">01 / Our philosophy</div>
+        <h2>More than a meal.<br><span>A whole feeling.</span></h2>
+        <p class="intro-copy">At SAVORA, every detail has a purpose — the ingredients we choose, the flavours we bring together, and the welcoming space we create. We believe the best meals are never rushed and the best memories are always shared.</p>
+        <a class="text-link" href="#experience">The SAVORA experience ↗</a>
+        <div class="signature">
+          <span class="chef-avatar"><img src="images/chef.jpg" alt="Portrait placeholder of head chef Alex Morgan" loading="lazy"></span>
+          <div><strong>Alex Morgan</strong><small>Head Chef & Founder</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="menu-head">
+          <div><div class="section-tag">02 / From our kitchen</div><h2>Made to be<br><span>remembered.</span></h2></div>
+          <p>Seasonal favourites, carefully prepared and served with a little extra love. Here are a few guest favourites.</p>
+        </div>
+        <div class="dishes">
+          <article class="dish">
+            <div class="dish-image">
+              <img src="images/dish-salad.jpg" alt="Garden Harvest salad with fresh greens and vegetables" loading="lazy">
+              <span class="dish-no">01 / SIGNATURE</span>
+            </div>
+            <div class="dish-info"><div class="dish-title">Garden Harvest <span class="price">$18</span></div><p>Seasonal greens, roasted vegetables, herbs and our house dressing.</p></div>
+          </article>
+          <article class="dish">
+            <div class="dish-image">
+              <img src="images/dish-pasta.jpg" alt="Silky Tuscan pasta with basil and parmesan" loading="lazy">
+              <span class="dish-no">02 / FAVOURITE</span>
+            </div>
+            <div class="dish-info"><div class="dish-title">Silky Tuscan Pasta <span class="price">$22</span></div><p>Handmade pasta, slow-cooked sauce, parmesan and fresh basil.</p></div>
+          </article>
+          <article class="dish">
+            <div class="dish-image">
+              <img src="images/dish-grill.jpg" alt="House grill special steak with herbs" loading="lazy">
+              <span class="dish-no">03 / CHEF'S PICK</span>
+            </div>
+            <div class="dish-info"><div class="dish-title">The House Grill <span class="price">$26</span></div><p>Fire-grilled seasonal special with crisp greens and signature sauce.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience wrap" id="experience">
+      <div class="reveal">
+        <div class="section-tag">03 / The atmosphere</div>
+        <h2>Come hungry.<br><span>Leave happy.</span></h2>
+        <p class="intro-copy">Date night, a long-overdue catch-up, or a reason to celebrate — SAVORA is your place to slow down, connect, and enjoy the moment. Great food tastes even better together.</p>
+        <a class="btn" href="#reserve">Plan your visit ↗</a>
+        <div class="stats">
+          <div class="stat"><strong>12+</strong><span>Years of passion</span></div>
+          <div class="stat"><strong>4.9</strong><span>Guest rating</span></div>
+          <div class="stat"><strong>100%</strong><span>Made with care</span></div>
+        </div>
+      </div>
+      <div class="experience-image"><img src="images/experience.jpg" alt="Elegant restaurant table setting with wine and candlelight" loading="lazy"><div class="experience-caption">GOOD FOOD<br>GOOD COMPANY</div></div>
+    </section>
+
+    <section class="owner-section wrap" id="owner" aria-label="Owner identification">
+      <div class="owner-box">
+        <div class="owner-photo">
+          <img src="images/owner.jpg" alt="Portrait of restaurant owner Jordan Reed" width="480" height="560">
+        </div>
+        <div class="owner-card">
+          <div class="owner-badge">Verified owner ID</div>
+          <div class="section-tag">04 / Owner identification</div>
+          <h2>Meet the <span>owner.</span></h2>
+          <p class="owner-name">Jordan Reed</p>
+          <p class="owner-role">Owner &amp; Managing Director</p>
+          <div class="owner-grid">
+            <div class="owner-field"><span>Owner ID</span><strong>SVR-OWN-2026-0148</strong></div>
+            <div class="owner-field"><span>License No.</span><strong>FBL-8892-OR (Sample)</strong></div>
+            <div class="owner-field"><span>Email</span><strong>jordan.reed@savora.example</strong></div>
+            <div class="owner-field"><span>Phone</span><strong>+1 (555) 013-4492</strong></div>
+            <div class="owner-field"><span>Business Address</span><strong>245 Greenway Avenue, Suite 12, Portland, OR 97205</strong></div>
+            <div class="owner-field"><span>Registration Date</span><strong>March 14, 2024</strong></div>
+          </div>
+          <p class="owner-note">This is a sample owner identification box with dummy details for demonstration purposes only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation" id="reserve">
+      <div class="wrap">
+        <div class="section-tag">Your table is waiting</div>
+        <h2>Make room for<br><span>something delicious.</span></h2>
+        <p>Good food is better when shared. Get in touch and let us make your next meal memorable.</p>
+        <a class="btn" href="mailto:hello@savora.example">Get in touch ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <a class="logo" href="#">SAVO<span>R</span>A.</a>
+      <p>© 2026 SAVORA. Made for memorable moments.</p>
+      <div class="socials"><a href="#">Instagram</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+</body>
+</html>
