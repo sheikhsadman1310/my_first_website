@@ -166,7 +166,64 @@
       .owner-name { font-size: 26px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
-</style>
+
+    /* ===== 3D DEPTH & PERSPECTIVE ===== */
+    .hero { perspective: 1300px; }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-3d { position: absolute; right: 5%; top: 50%; width: 250px; height: 320px; transform: translateY(-50%); transform-style: preserve-3d; perspective: 1100px; z-index: 1; transition: transform .35s ease-out; pointer-events: none; }
+    .carousel3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin3d 24s linear infinite; }
+    .carousel3d .face { position: absolute; inset: 0; border: 1px solid #ffd27d66; border-radius: 6px; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px #ffffff22, 0 18px 40px #190d1e55; overflow: hidden; }
+    .carousel3d .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #ffd27d18, transparent 40%, #1b0f2070); }
+    .face-1 { transform: rotateY(0deg) translateZ(125px); background-image: url("images/dish-salad.jpg"); }
+    .face-2 { transform: rotateY(90deg) translateZ(125px); background-image: url("images/dish-pasta.jpg"); }
+    .face-3 { transform: rotateY(180deg) translateZ(125px); background-image: url("images/dish-grill.jpg"); }
+    .face-4 { transform: rotateY(270deg) translateZ(125px); background-image: url("images/story-food.jpg"); }
+    .hero-3d::after { content: ""; position: absolute; left: 50%; bottom: -58px; width: 260px; height: 32px; transform: translateX(-50%) rotateX(70deg); background: radial-gradient(ellipse, #0009, transparent 70%); filter: blur(6px); }
+    @keyframes spin3d { from { transform: rotateX(-8deg) rotateY(0deg); } to { transform: rotateX(-8deg) rotateY(360deg); } }
+
+    .intro, .dishes, .experience, .owner-section { perspective: 1400px; }
+    .photo-stack { transform-style: preserve-3d; transition: transform .35s ease-out; }
+    .photo-main { transform: translateZ(0); }
+    .photo-small { transform: translateZ(70px); }
+    .round-stamp { transform-style: preserve-3d; animation: float3d 4s ease-in-out infinite; }
+    @keyframes float3d { 0%,100% { transform: translateZ(120px) translateY(0) rotateZ(12deg) rotateY(-12deg); } 50% { transform: translateZ(120px) translateY(-12px) rotateZ(5deg) rotateY(12deg); } }
+
+    .btn { transform-style: preserve-3d; box-shadow: 0 5px 0 #c46f3f, 0 12px 24px #f49b6240; }
+    .btn:hover { transform: translateY(-4px) rotateX(8deg); box-shadow: 0 9px 0 #c46f3f, 0 18px 32px #f49b6255; }
+    .btn span { display: inline-block; transform: translateZ(18px); }
+
+    .dishes { transform-style: preserve-3d; }
+    .dish { transform-style: preserve-3d; position: relative; box-shadow: 0 10px 24px #0003; }
+    .dish:hover { box-shadow: 0 24px 45px #0005; }
+    .dish::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(125deg, #ffffff22, transparent 45%); opacity: 0; transition: opacity .35s; transform: translateZ(1px); }
+    .dish:hover::after { opacity: 1; }
+    .dish-image { transform: translateZ(18px); }
+    .dish-no { transform: translateZ(45px); box-shadow: 0 6px 14px #0004; }
+    .dish-info { transform: translateZ(30px); }
+
+    .experience-image { transform-style: preserve-3d; transition: transform .35s ease-out; }
+    .experience-caption { transform: translateZ(45px); }
+    .stats { transform-style: preserve-3d; }
+    .stat { transform: translateZ(25px); transition: transform .3s; }
+    .stat:hover { transform: translateZ(45px) translateY(-4px); }
+
+    .owner-box { transform-style: preserve-3d; transition: transform .35s ease-out; }
+    .owner-photo { transform: translateZ(40px); box-shadow: 0 14px 30px #4a1c3b30; }
+    .owner-badge { transform: translateZ(65px); box-shadow: 0 8px 18px #f49b6250; }
+    .owner-name, .owner-grid { transform: translateZ(22px); }
+
+    @media (max-width: 1100px) {
+      .hero-3d { right: 2%; width: 190px; height: 250px; }
+      .face-1 { transform: rotateY(0deg) translateZ(95px); }
+      .face-2 { transform: rotateY(90deg) translateZ(95px); }
+      .face-3 { transform: rotateY(180deg) translateZ(95px); }
+      .face-4 { transform: rotateY(270deg) translateZ(95px); }
+    }
+    @media (max-width: 800px) {
+      .hero-3d { display: none; }
+      .hero-content { max-width: 100%; }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -194,12 +251,20 @@
           </div>
         </div>
       </div>
+      <div class="hero-3d" aria-hidden="true">
+        <div class="carousel3d">
+          <div class="face face-1"></div>
+          <div class="face face-2"></div>
+          <div class="face face-3"></div>
+          <div class="face face-4"></div>
+        </div>
+      </div>
       <div class="scroll">Scroll to explore</div>
       <div class="hero-note">Freshly made · Always memorable</div>
     </section>
 
     <section class="intro wrap" id="story">
-      <div class="photo-stack">
+      <div class="photo-stack" data-tilt="7">
         <div class="photo-main"><img src="images/story-food.jpg" alt="Freshly prepared dishes on a restaurant table" loading="lazy"><span class="photo-caption">CRAFTED WITH CARE</span></div>
         <div class="photo-small"><img src="images/story-dining.jpg" alt="Warm restaurant dining atmosphere" loading="lazy"></div>
         <div class="round-stamp">Made with<br>care &<br>passion ✳</div>
@@ -223,21 +288,21 @@
           <p>Seasonal favourites, carefully prepared and served with a little extra love. Here are a few guest favourites.</p>
         </div>
         <div class="dishes">
-          <article class="dish">
+          <article class="dish" data-tilt="10">
             <div class="dish-image">
               <img src="images/dish-salad.jpg" alt="Garden Harvest salad with fresh greens and vegetables" loading="lazy">
               <span class="dish-no">01 / SIGNATURE</span>
             </div>
             <div class="dish-info"><div class="dish-title">Garden Harvest <span class="price">$18</span></div><p>Seasonal greens, roasted vegetables, herbs and our house dressing.</p></div>
           </article>
-          <article class="dish">
+          <article class="dish" data-tilt="10">
             <div class="dish-image">
               <img src="images/dish-pasta.jpg" alt="Silky Tuscan pasta with basil and parmesan" loading="lazy">
               <span class="dish-no">02 / FAVOURITE</span>
             </div>
             <div class="dish-info"><div class="dish-title">Silky Tuscan Pasta <span class="price">$22</span></div><p>Handmade pasta, slow-cooked sauce, parmesan and fresh basil.</p></div>
           </article>
-          <article class="dish">
+          <article class="dish" data-tilt="10">
             <div class="dish-image">
               <img src="images/dish-grill.jpg" alt="House grill special steak with herbs" loading="lazy">
               <span class="dish-no">03 / CHEF'S PICK</span>
@@ -260,11 +325,11 @@
           <div class="stat"><strong>100%</strong><span>Made with care</span></div>
         </div>
       </div>
-      <div class="experience-image"><img src="images/experience.jpg" alt="Elegant restaurant table setting with wine and candlelight" loading="lazy"><div class="experience-caption">GOOD FOOD<br>GOOD COMPANY</div></div>
+      <div class="experience-image" data-tilt="8"><img src="images/experience.jpg" alt="Elegant restaurant table setting with wine and candlelight" loading="lazy"><div class="experience-caption">GOOD FOOD<br>GOOD COMPANY</div></div>
     </section>
 
     <section class="owner-section wrap" id="owner" aria-label="Owner identification">
-      <div class="owner-box">
+      <div class="owner-box" data-tilt="6">
         <div class="owner-photo">
           <img src="images/owner.jpg" alt="Portrait of restaurant owner Jordan Reed" width="480" height="560">
         </div>
@@ -304,5 +369,32 @@
       <div class="socials"><a href="#">Instagram</a><a href="#">Facebook</a></div>
     </div>
   </footer>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-tilt]').forEach(function (el) {
+      var max = parseFloat(el.dataset.tilt) || 8;
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'rotateX(' + (-y * max * 2).toFixed(2) + 'deg) rotateY(' + (x * max * 2).toFixed(2) + 'deg)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+    var hero = document.querySelector('.hero');
+    var stage = document.querySelector('.hero-3d');
+    if (hero && stage) {
+      hero.addEventListener('mousemove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.transform = 'translateY(-50%) rotateX(' + (-y * 10).toFixed(2) + 'deg) rotateY(' + (x * 14).toFixed(2) + 'deg)';
+      });
+      hero.addEventListener('mouseleave', function () { stage.style.transform = ''; });
+    }
+  })();
+</script>
 </body>
 </html>
